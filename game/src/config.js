@@ -1,19 +1,34 @@
-// Static design tables: regions, quests, gear, beasts.
-// The pass is nine connected regions in a 3x3 grid, walked in a
-// snake: trailhead -> ... -> summit shrine, then back again.
+// Design tables for When the Mountain Calls.
+//
+// The pass is a 3x3 grid of regions. You walk it as a snake —
+// trailhead, hollow, ledge, chapel, dark, steps, icefall, bridge,
+// summit — and every seed hangs exactly one quest on that walk.
+
 export const REGION_W = 22;
 export const REGION_H = 11;
 export const MAP_W = REGION_W * 3;
 export const MAP_H = REGION_H * 3;
 
+// Region names by grid index (row-major), so region 1 is the trailhead
+// in the south-west corner and region 9 the summit shrine opposite it.
 export const REGION_NAMES = [
-  'Trailhead Pines', 'Signpost Hollow', 'Goat Ledge',
-  'Meltwater Steps', 'Lantern Dark', 'Wind Chapel',
-  'Icefall', 'Chasm Bridge', 'Summit Shrine',
+  'Trailhead Pines',
+  'Signpost Hollow',
+  'Goat Ledge',
+  'Meltwater Steps',
+  'Lantern Dark',
+  'Wind Chapel',
+  'Icefall',
+  'Chasm Bridge',
+  'Summit Shrine',
 ];
-// Snake route through the 3x3 grid (region indices in walking order).
+
+// The order the snake route visits the grid: across the bottom row,
+// back across the middle, then across the top to the shrine.
 export const ROUTE = [0, 1, 2, 5, 4, 3, 6, 7, 8];
 
+// One quest per seed. Each carries the goal shown in the panel, the
+// true clue the signpost gives, and the glyph waiting at the summit.
 export const QUESTS = {
   relic: {
     title: 'Recover the Sun Relic',
@@ -38,6 +53,8 @@ export const QUESTS = {
   },
 };
 
+// Gear found on the climb. Each piece opens a stretch of pass that is
+// closed without it: that gating is where most decisions come from.
 export const GEAR = {
   crampons: { glyph: 'c', name: 'Crampons', desc: 'cross ice (i) without slipping' },
   rope: { glyph: 'r', name: 'Climbing Rope', desc: 'cross the chasm (~)' },
@@ -46,6 +63,8 @@ export const GEAR = {
   axe: { glyph: 'a', name: 'Ice Axe', desc: '+1 damage; smash cracked ice (x)' },
 };
 
+// Who lives in the pass. Chargers strike the tile they mark, spitters
+// need a clear row or column, biters just come at you.
 export const ENEMY_TYPES = {
   goat: { glyph: 'g', name: 'crag goat', hp: 4, dmg: 2, style: 'charger' },
   wisp: { glyph: 'w', name: 'pass wisp', hp: 3, dmg: 2, style: 'spitter' },
