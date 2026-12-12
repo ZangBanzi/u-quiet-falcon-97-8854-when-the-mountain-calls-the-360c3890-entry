@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  body { background:#10141c; color:#d8dee9; font-family:ui-monospace,Menlo,Consolas,monospace; margin:0; padding:14px 18px; }
+  header { font-size:26px; letter-spacing:2px; color:#f2c14e; }
+  header span { font-size:14px; color:#8fa3bf; letter-spacing:0; }
+  main { display:flex; gap:18px; align-items:flex-start; }
+  #map { font-size:17px; line-height:1.12; letter-spacing:1px; margin:8px 0; background:#161c28; padding:10px 12px; border:1px solid #2b3648; }
+  aside { width:390px; font-size:14px; line-height:1.45; }
+  aside h3 { color:#f2c14e; margin:12px 0 4px; font-size:15px; }
+  .seed { color:#8fa3bf; } .region { font-size:18px; color:#fff; }
+  .bar { color:#7ee08a; } .have { color:#d8dee9; } .lack { color:#5c6b82; }
+  .clue { color:#a8d8a8; font-style:italic; }
+  .banner { background:#5a2d12; color:#ffd9a0; padding:8px 12px; font-size:17px; margin:8px 0; border:1px solid #f2c14e; }
+  .choice { background:#3a2410; border:1px solid #f2c14e; padding:8px; margin-top:10px; color:#ffe1ae; }
+  .end { background:#17301d; border:1px solid #7ee08a; padding:10px; margin-top:10px; font-size:15px; }
+  .log { color:#aebdd2; } .keys { color:#8fa3bf; margin-top:10px; }
+  .help { background:#1c2536; padding:8px; margin-top:8px; }
+  .credits { color:#5c6b82; margin-top:12px; font-size:12px; }
+  .wall{color:#3d4b63}.peak{color:#6b7f9e}.floor{color:#39445a}.grass{color:#4d7a4d}
+  .door{color:#c9a86a}.ice{color:#9fd8ef}.chasm{color:#b08968}.water{color:#4d7ab8}
+  .shrine{color:#8a7ab8}.exit{color:#7ee08a}.clue{color:#a8d8a8}.relic{color:#ffd700}
+  .curse{color:#c77dff}.supply{color:#e0a458}.gear{color:#f2c14e}.dark{color:#10141c}
+  .foe{color:#e06c5a}.boss{color:#ff3b30}.windup{color:#ff9500}.mark{color:#ff9500;background:#3a2410}
+  .player{color:#ffffff;background:#2d5a2d}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
